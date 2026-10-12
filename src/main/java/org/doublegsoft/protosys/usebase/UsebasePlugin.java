@@ -132,6 +132,7 @@ public class UsebasePlugin extends FileSystemTemplateBasedPlugin {
     FileTemplateLoader common2 = new FileTemplateLoader(new File(templateRoot + "/../.."));
     MultiTemplateLoader templateLoader = new MultiTemplateLoader(new TemplateLoader[]{common, common2, specific/*, specificForTest*/});
     FREEMARKER.setTemplateLoader(templateLoader);
+    FREEMARKER.setAPIBuiltinEnabled(true);
     FREEMARKER.setSharedVariable("statics", ((DefaultObjectWrapper) FREEMARKER.getObjectWrapper()).getStaticModels());
 
     decorate(model, globals);

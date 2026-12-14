@@ -43,10 +43,7 @@ import java.io.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -281,7 +278,12 @@ public class UsebasePlugin extends FileSystemTemplateBasedPlugin {
         writer.write(obj);
       }
     }
-    ModelDefinition usebaseDataModel = modelbase.parse(sw.toString());
+    ModelDefinition usebaseDataModel = null;
+    if (sw.toString().isEmpty()) {
+      usebaseDataModel = new ModelDefinition();
+    } else {
+      usebaseDataModel = modelbase.parse(sw.toString());
+    }
     globalVars.set("usecases", usecases);
     globalVars.set("model", dataModel);
     globalVars.set("dataModel", dataModel);
@@ -364,6 +366,9 @@ public class UsebasePlugin extends FileSystemTemplateBasedPlugin {
       if (file.exists() && !file.isDirectory()) {
         dsl.append(new String(Files.readAllBytes(file.toPath()), "UTF-8")).linefeed();
       }
+    }
+    if (dsl.toString().length() == 0) {
+      return Collections.emptyList();
     }
     return usebase.parse(dsl.toString());
   }
